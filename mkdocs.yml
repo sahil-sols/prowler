@@ -65,6 +65,7 @@ nav:
           - Configuration File: tutorials/configuration_file.md
           - Logging: tutorials/logging.md
           - Mutelist: tutorials/mutelist.md
+          - Excluded Tags: tutorials/excluded-tags.md
           - Check Aliases: tutorials/check-aliases.md
           - Custom Metadata: tutorials/custom-checks-metadata.md
           - Scan Unused Services: tutorials/scan-unused-services.md

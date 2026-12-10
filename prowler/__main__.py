@@ -91,6 +91,7 @@ from prowler.lib.outputs.ocsf.ocsf import OCSF
 from prowler.lib.outputs.outputs import extract_findings_statistics
 from prowler.lib.outputs.slack.slack import Slack
 from prowler.lib.outputs.summary_table import display_summary_table
+from prowler.lib.scan_filters.excluded_tags import build_excluded_resources_filter
 from prowler.providers.aws.lib.s3.s3 import S3
 from prowler.providers.aws.lib.security_hub.security_hub import SecurityHub
 from prowler.providers.aws.models import AWSOutputOptions
@@ -234,6 +235,25 @@ def prowler():
     # Print Provider Credentials
     if not args.only_logs:
         global_provider.print_credentials()
+
+    # Look up the resources to exclude with --excluded-tags
+    excluded_tags = getattr(args, "excluded_tags", None)
+    if excluded_tags:
+        try:
+            global_provider.excluded_resources_filter = build_excluded_resources_filter(
+                global_provider, excluded_tags
+            )
+        except Exception as error:
+            logger.critical(
+                f"Could not resolve --excluded-tags: {error.__class__.__name__}: {error}"
+            )
+            sys.exit(1)
+        if not args.only_logs:
+            print(
+                f"{Style.BRIGHT}Excluded tags {Fore.YELLOW}{[str(tag) for tag in excluded_tags]}{Style.RESET_ALL}"
+                f": findings for resources carrying them will not be reported"
+                f" ({Fore.YELLOW}{global_provider.excluded_resources_filter.resource_count}{Style.RESET_ALL} tagged resources found by the lookup)\n"
+            )
 
     # Skip service and check loading for IAC provider
     if provider != "iac":

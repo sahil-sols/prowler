@@ -6,6 +6,8 @@ All notable changes to the **Prowler SDK** are documented in this file.
 
 ### Added
 
+- `--excluded-tags` flag for AWS, Azure and GCP providers to leave resources with specific tags or labels out of the results
+
 ### Changed
 
 ### Fixed

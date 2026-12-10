@@ -1,3 +1,6 @@
+from prowler.lib.scan_filters.excluded_tags import add_excluded_tags_argument
+
+
 def init_parser(self):
     """Init the GCP Provider CLI parser"""
     gcp_parser = self.subparsers.add_parser(
@@ -48,3 +51,5 @@ def init_parser(self):
         action="store_true",
         help="List available project IDs in Google Cloud which can be scanned by Prowler",
     )
+    # Excluded Labels
+    add_excluded_tags_argument(gcp_parser, tag_name="GCP labels")

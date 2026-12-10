@@ -1,5 +1,7 @@
 from argparse import ArgumentTypeError
 
+from prowler.lib.scan_filters.excluded_tags import add_excluded_tags_argument
+
 
 def init_parser(self):
     """Init the Azure Provider CLI parser"""
@@ -53,6 +55,8 @@ def init_parser(self):
         type=validate_azure_region,
         help="Azure region from `az cloud list --output table`, by default AzureCloud",
     )
+    # Excluded Tags
+    add_excluded_tags_argument(azure_parser, tag_name="Azure tags")
 
 
 def validate_azure_region(region):
